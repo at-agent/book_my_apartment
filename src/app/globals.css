@@ -1,0 +1,244 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Anthropic-inspired color palette */
+  --color-primary: #DA7756;
+  --color-primary-dark: #C4674A;
+  --color-primary-light: #FDF4F0;
+  --color-accent: #DA7756;
+  --color-accent-dark: #C4674A;
+  --color-background: #FAF7F2;
+  --color-surface: #FFFFFF;
+  --color-text: #191918;
+  --color-text-secondary: #6B6B6B;
+  --color-border: #E8E5E0;
+  --color-dark: #191918;
+  
+  /* Typography - Anthropic uses elegant serif for display */
+  --font-display: 'Source Serif 4', 'Playfair Display', Georgia, serif;
+  --font-body: 'Inter', 'DM Sans', system-ui, sans-serif;
+  
+  /* Subtle, warm shadows */
+  --shadow-card: 0 1px 3px rgba(25, 25, 24, 0.04), 0 4px 12px rgba(25, 25, 24, 0.04);
+  --shadow-elevated: 0 4px 16px rgba(25, 25, 24, 0.08), 0 8px 32px rgba(25, 25, 24, 0.06);
+  
+  /* Anthropic uses more subtle radius */
+  --radius-card: 12px;
+  --radius-button: 8px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  min-height: 100vh;
+  font-feature-settings: 'ss01' on, 'ss02' on;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom scrollbar - Anthropic style (subtle) */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-secondary);
+}
+
+/* Calendar styles - override all blue with orange */
+.rdp {
+  --rdp-accent-color: #DA7756 !important;
+  --rdp-accent-background-color: #FDF4F0 !important;
+  --rdp-background-color: #FDF4F0 !important;
+  --rdp-selected-color: #DA7756 !important;
+  --rdp-range_middle-background-color: #FDF4F0 !important;
+  --rdp-range_start-background-color: #DA7756 !important;
+  --rdp-range_end-background-color: #DA7756 !important;
+  --rdp-today-color: #DA7756 !important;
+  --rdp-outline: 2px solid #DA7756 !important;
+  --rdp-outline-selected: 2px solid #DA7756 !important;
+}
+
+/* All selected/range days same color */
+.rdp-day_selected,
+.rdp-day_selected:hover,
+.rdp-day_selected:focus,
+.rdp-day_range_start,
+.rdp-day_range_start:hover,
+.rdp-day_range_end,
+.rdp-day_range_end:hover,
+.rdp-day_range_middle,
+.rdp-day_range_middle:hover,
+.rdp-selected,
+.rdp-range_start,
+.rdp-range_end,
+.rdp-range_middle,
+[data-selected],
+[data-range-start],
+[data-range-end],
+[data-range-middle] {
+  background-color: #DA7756 !important;
+  color: white !important;
+  opacity: 1 !important;
+}
+
+/* Today's date - override blue completely */
+.rdp-day_today,
+.rdp-day_today:not(.rdp-day_selected),
+.rdp [aria-current="date"],
+.rdp-day[aria-current="date"] {
+  color: #DA7756 !important;
+  font-weight: 700 !important;
+}
+
+.rdp-day_today:not(.rdp-day_selected):not(.rdp-day_range_middle) {
+  border: 2px solid #DA7756 !important;
+  background-color: transparent !important;
+  color: #DA7756 !important;
+}
+
+.rdp-day_today.rdp-day_selected {
+  background-color: #DA7756 !important;
+  color: white !important;
+}
+
+.rdp-button:hover:not([disabled]):not(.rdp-day_selected) {
+  background-color: #FDF4F0 !important;
+}
+
+.rdp-nav button,
+.rdp-nav_button,
+.rdp-button_previous,
+.rdp-button_next,
+.rdp-chevron,
+.rdp button[name="previous-month"],
+.rdp button[name="next-month"] {
+  color: #DA7756 !important;
+}
+
+.rdp-nav button:hover,
+.rdp-nav_button:hover {
+  background-color: #FDF4F0 !important;
+  color: #DA7756 !important;
+}
+
+/* Override SVG icons in calendar nav */
+.rdp-chevron,
+.rdp-nav svg,
+.rdp svg.rdp-chevron,
+.rdp button svg {
+  color: #DA7756 !important;
+  fill: #DA7756 !important;
+  stroke: #DA7756 !important;
+}
+
+/* Override any remaining blue focus states */
+.rdp-day:focus,
+.rdp-button:focus {
+  outline-color: #DA7756 !important;
+  border-color: #DA7756 !important;
+}
+
+.rdp-day_outside {
+  opacity: 0.4;
+}
+
+/* Override any potential blue from library defaults */
+[data-selected="true"],
+[data-today="true"] {
+  color: #DA7756 !important;
+}
+
+button[name="day"]:focus {
+  outline-color: #DA7756 !important;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalSlide {
+  from {
+    opacity: 0;
+    transform: scale(0.9) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.5s ease-out forwards;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.3s ease-out forwards;
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 0.4s ease-out forwards;
+}
+
+.stagger-1 { animation-delay: 0.1s; }
+.stagger-2 { animation-delay: 0.2s; }
+.stagger-3 { animation-delay: 0.3s; }
+.stagger-4 { animation-delay: 0.4s; }
+.stagger-5 { animation-delay: 0.5s; }

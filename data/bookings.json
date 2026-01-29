@@ -1,0 +1,43 @@
+[
+  {
+    "checkIn": "2026-01-21T08:00:00.000Z",
+    "checkOut": "2026-01-25T08:00:00.000Z",
+    "spots": [
+      "guest-bed"
+    ],
+    "adults": 1,
+    "children": 0,
+    "name": "Austin",
+    "email": "austin@example.com",
+    "phone": "7086546213",
+    "notes": "",
+    "id": "booking_1769028299824_0q5io88yt",
+    "status": "rejected",
+    "createdAt": "2026-01-21T20:44:59.824Z",
+    "updatedAt": "2026-01-21T20:45:19.414Z"
+  },
+  {
+    "checkIn": "2026-02-10T08:00:00.000Z",
+    "checkOut": "2026-02-13T08:00:00.000Z",
+    "name": "Austin Kennedy",
+    "email": "austin@gmail.com",
+    "phone": "",
+    "notes": "",
+    "id": "booking_1769713811580_b6ef5vgg4",
+    "status": "pending",
+    "createdAt": "2026-01-29T19:10:11.580Z",
+    "updatedAt": "2026-01-29T19:10:11.580Z"
+  },
+  {
+    "checkIn": "2026-01-30T08:00:00.000Z",
+    "checkOut": "2026-01-31T08:00:00.000Z",
+    "name": "vgjvghgfh",
+    "email": "gfxgfdgdg",
+    "phone": "",
+    "notes": "",
+    "id": "booking_1769716218001_prf5l7f4p",
+    "status": "pending",
+    "createdAt": "2026-01-29T19:50:18.001Z",
+    "updatedAt": "2026-01-29T19:50:18.001Z"
+  }
+]
